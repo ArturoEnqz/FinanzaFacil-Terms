@@ -5,30 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FinanzaFácil - Términos de uso</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; max-width: 760px; margin: 0 auto; padding: 32px 20px; color: #1c1c1e; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; 
+      line-height: 1.55; 
+      max-width: 760px; 
+      margin: 0 auto; 
+      padding: 32px 20px; 
+      color: #1c1c1e; 
+    }
     h1 { font-size: 32px; line-height: 1.15; margin-bottom: 4px; }
     h2 { font-size: 20px; margin-top: 28px; }
-    .updated { color: #6e6e73; font-weight: 600; }
+    .updated { color: #6e6e73; font-weight: 600; margin-bottom: 32px; }
+    
+    .header-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+    select {
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #d1d1d6;
+      background-color: #f2f2f7;
+      color: #1c1c1e;
+      cursor: pointer;
+    }
+    select:focus { outline: none; border-color: #007aff; }
+
+    .lang-content { display: none; }
   </style>
 </head>
 <body>
-  <h1>Términos de uso de FinanzaFácil</h1>
-  <p class="updated">Actualizados el 27 de abril de 2026</p>
-  <p>Al usar FinanzaFácil aceptas que la app es una herramienta local de organización personal y que tú eres responsable de la información que registras.</p>
 
-  <h2>Uso de la app</h2>
-  <p>FinanzaFácil te permite registrar y consultar información financiera personal en tu dispositivo. No procesa pagos reales, no mueve dinero, no conecta cuentas bancarias y no ofrece productos financieros.</p>
+  <div class="header-controls">
+    <select id="lang-selector">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+  </div>
 
-  <h2>Sin asesoría financiera</h2>
-  <p>Los cálculos, saldos y reportes son solo referencias basadas en los datos que tú capturas. No constituyen asesoría financiera, fiscal, contable, legal, de inversión ni de crédito.</p>
+  <div id="content-es" class="lang-content">
+    <h1>Términos de uso de FinanzaFácil</h1>
+    <p class="updated">Actualizados el 27 de abril de 2026</p>
+    <p>Al usar FinanzaFácil aceptas que la app es una herramienta local de organización personal y que tú eres responsable de la información que registras.</p>
 
-  <h2>Responsabilidad del usuario</h2>
-  <p>Debes verificar que los datos ingresados sean correctos antes de tomar decisiones. También eres responsable de respaldar tus datos si deseas conservarlos fuera del dispositivo.</p>
+    <h2>Uso de la app</h2>
+    <p>FinanzaFácil te permite registrar y consultar información financiera personal en tu dispositivo. No procesa pagos reales, no mueve dinero, no conecta cuentas bancarias y no ofrece productos financieros.</p>
 
-  <h2>Disponibilidad y cambios</h2>
-  <p>La app se ofrece tal como está. Podemos corregir errores, ajustar funciones o cambiar estos términos en futuras versiones para mantener la seguridad, claridad y compatibilidad de la app.</p>
+    <h2>Sin asesoría financiera</h2>
+    <p>Los cálculos, saldos y reportes son solo referencias basadas en los datos que tú capturas. No constituyen asesoría financiera, fiscal, contable, legal, de inversión ni de crédito.</p>
 
-  <h2>Soporte</h2>
-  <p>Si necesitas ayuda, usa el enlace de soporte publicado en la ficha de App Store o los datos de contacto del desarrollador.</p>
+    <h2>Responsabilidad del usuario</h2>
+    <p>Debes verificar que los datos ingresados sean correctos antes de tomar decisiones. También eres responsable de respaldar tus datos si deseas conservarlos fuera del dispositivo.</p>
+
+    <h2>Disponibilidad y cambios</h2>
+    <p>La app se ofrece tal como está. Podemos corregir errores, ajustar funciones o cambiar estos términos en futuras versiones para mantener la seguridad, claridad y compatibilidad de la app.</p>
+
+    <h2>Soporte</h2>
+    <p>Si necesitas ayuda, usa el enlace de soporte publicado en la ficha de App Store o los datos de contacto del desarrollador.</p>
+  </div>
+
+  <div id="content-en" class="lang-content">
+    <h1>FinanceSimple Terms of Use</h1>
+    <p class="updated">Updated on April 27, 2026</p>
+    <p>By using FinanceSimple, you agree that the app is a local personal organization tool and that you are responsible for the information you record.</p>
+
+    <h2>Use of the app</h2>
+    <p>FinanceSimple allows you to record and view personal financial information on your device. It does not process real payments, does not move money, does not connect bank accounts, and does not offer financial products.</p>
+
+    <h2>No financial advice</h2>
+    <p>Calculations, balances, and reports are for reference only based on the data you enter. They do not constitute financial, tax, accounting, legal, investment, or credit advice.</p>
+
+    <h2>User responsibility</h2>
+    <p>You must verify that the data entered is correct before making decisions. You are also responsible for backing up your data if you wish to keep it outside of the device.</p>
+
+    <h2>Availability and changes</h2>
+    <p>The app is provided "as is." We may fix errors, adjust features, or change these terms in future versions to maintain the app's security, clarity, and compatibility.</p>
+
+    <h2>Support</h2>
+    <p>If you need help, use the support link published on the App Store listing or the developer's contact information.</p>
+  </div>
+
+  <script>
+    const translations = {
+      es: { title: "FinanzaFácil - Términos de uso" },
+      en: { title: "FinanceSimple - Terms of Use" }
+    };
+
+    function setLanguage(lang) {
+      const selectedLang = lang.toLowerCase().startsWith('es') ? 'es' : 'en';
+
+      // Actualizar meta tags e idioma del documento
+      document.documentElement.lang = selectedLang;
+      document.title = translations[selectedLang].title;
+
+      // Actualizar el selector visual
+      document.getElementById('lang-selector').value = selectedLang;
+
+      // Intercambiar visibilidad de contenidos
+      document.querySelectorAll('.lang-content').forEach(el => el.style.display = 'none');
+      document.getElementById('content-' + selectedLang).style.display = 'block';
+    }
+
+    // Detección automática al cargar
+    window.onload = () => {
+      const systemLang = navigator.language || navigator.userLanguage;
+      setLanguage(systemLang);
+    };
+
+    // Cambio manual
+    document.getElementById('lang-selector').addEventListener('change', (e) => {
+      setLanguage(e.target.value);
+    });
+  </script>
+
 </body>
 </html>
